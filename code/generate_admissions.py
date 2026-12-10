@@ -1,7 +1,4 @@
-"""Generates the synthetic admissions dataset (data/admissions_synthetic_budapest.csv).
-Written by a GenAI assistant (Claude, Anthropic) from the prompt in docs/06_synthetic_data.md.
-Run:  python generate_admissions.py
-"""
+
 import csv
 import datetime as dt
 import math
