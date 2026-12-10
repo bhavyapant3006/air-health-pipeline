@@ -6,7 +6,7 @@ and is measured inside the pipeline.
 | # | Category | KPI | Target | Basis / reference | How it is measured in the pipeline |
 |---|----------|-----|--------|-------------------|-------------------------------------|
 | 1 | Freshness | Age of the newest air-quality hour in the cleaned data | ≤ 26 hours, so yesterday is complete by 06:00 on ≥ 95% of days | Glue runs at 02:00 UTC (~5 min) + buffer; OpenAQ publishes hourly averages | Athena: `date_diff('hour', MAX(ts), now())` on `air_hourly` (see `sql/athena_queries.sql`) |
-| 2 | | Reliability | ≥ 99% | 3 of 3 automatic hourly runs successful (100%), 0 errors |
+|2| Reliability | ≥ 99% | 3 of 3 automatic hourly runs successful (100%), 0 errors |  |
 |3| Correctness | < 1% | 84 quarantined of 32,188 raw rows = 0.26% (32,028 clean; 76 duplicates removed) |log line `AIR rows ok=… quarantined=…`; bad rows are written to `quarantine/air/` |
 | 4 | Coverage | District-days in the last 30 days that have air-quality data | ≥ 95% | Allows about 1.5 missing days per month | Athena: share of `pm25_avg IS NOT NULL` (query Q5) in `air_health_daily` |
 | 5 | Cost | Monthly AWS cost | ≤ $56 | AWS Pricing Calculator estimate $48.39 + 15% buffer ([doc 3](03_architecture_costs.md)) | AWS Budgets / Cost Explorer (in the lab: budget used on the Learner Lab page) |
