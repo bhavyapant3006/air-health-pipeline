@@ -2,12 +2,12 @@
 
 ## Data sources
 - The first source is the OpenAQ API, run by a non-profit that collects data from government air-quality monitoring stations. 
-Data comes as JSON over a REST API, and every request sends a free API key in the X-API-Key header. 
+Data comes as JSON over a REST API. 
 Measurements are hourly, and the pipeline calls the API every hour. 
 This gives about 4 pollutants × 24 hours per day for each station within 25 km of Budapest. 
 The free key allows 60 requests per minute and 2,000 per hour, and OpenAQ must be credited when the data is used.
 - The second source is daily hospital admissions for respiratory illness. 
-In a real setting it would come from the Budapest hospital network; in this project it is synthetic (see doc 6). 
+In a real setting it would come from the Budapest hospital network; in this project it is synthetic. 
 It arrives as a daily CSV file with the columns date, district, icd10_group, admissions. That is 23 districts × 3 diagnosis groups, or 69 rows per day. 
 Because it is health data, it contains only aggregated counts and no patient IDs, in line with GDPR Article 9.
 ## Pipeline (data engineering lifecycle)
