@@ -5,7 +5,7 @@ A serverless AWS data pipeline that joins **hourly air-quality data** from the e
 (synthetic CSV uploaded to S3), so Budapest's public-health office can see pollution-linked
 admission spikes the next morning instead of weeks later.
 
-Author: Bhavya Pant (FRB2G1) · Built in the AWS Academy Learner Lab (region us-east-1)
+
 
 ## Architecture at a glance
 
